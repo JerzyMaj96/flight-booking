@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: flight-booking-db
+    environment:
+      POSTGRES_DB: flight_booking
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5436:5432"
+    volumes:
+      - flight_booking_pgdata:/var/lib/postgresql/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: flight-booking-mailpit
+    ports:
+      - "1028:1025"
+      - "8028:8025"
+
+volumes:
+  flight_booking_pgdata:

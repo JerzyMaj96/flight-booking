@@ -1,0 +1,34 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: flight-booking
+  datasource:
+    url: jdbc:postgresql://localhost:5436/flight_booking
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+  mail:
+    host: localhost
+    port: 1028
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
+  logging:
+    level:
+      root: INFO
+      com.jerzymaj.major: DEBUG
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
