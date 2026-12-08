@@ -14,6 +14,18 @@ import java.time.LocalDateTime;
 @ControllerAdvice
 public class CustomResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
 
+    @ExceptionHandler(ExistingPassengerException.class)
+    public final ResponseEntity<ErrorDetails> handleExistingPassengerException(ExistingPassengerException ex, WebRequest request) {
+
+        return buildResponse(ex, request, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(PassengerNotFoundException.class)
+    public final ResponseEntity<ErrorDetails> handlePassengerNotFoundException(PassengerNotFoundException ex, WebRequest request) {
+
+        return buildResponse(ex, request, HttpStatus.NOT_FOUND);
+    }
+
     @ExceptionHandler(Exception.class)
     public final ResponseEntity<ErrorDetails> handleAllExceptions(Exception ex, WebRequest request) {
 
