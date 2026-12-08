@@ -18,7 +18,6 @@ public class PassengerService {
 
     private final PassengerRepository passengerRepository;
 
-    @Transactional
     public Passenger createPassenger(CreatePassengerDto createPassengerDto) {
         if (passengerRepository.existsByEmail(createPassengerDto.email())) {
             throw new ExistingPassengerException("Passenger with email " + createPassengerDto.email() + " already exists.");
