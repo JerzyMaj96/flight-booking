@@ -1,5 +1,6 @@
 package com.jerzymaj.flightbooking.models;
 
+import com.jerzymaj.flightbooking.models.enums.ReservationStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -64,4 +65,11 @@ public class Reservation {
     @UpdateTimestamp
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    @Transient
+    public ReservationStatus getStatus() {
+        return flight.getDepartureTime().isBefore(LocalDateTime.now())
+                ? ReservationStatus.DEPARTED
+                : ReservationStatus.UPCOMING;
+    }
 }
