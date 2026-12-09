@@ -42,6 +42,19 @@ public class CustomResponseEntityExceptionHandler extends ResponseEntityExceptio
         return buildResponse(ex, request, HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(ReservationNotFoundException.class)
+    public final ResponseEntity<ErrorDetails> handleReservationNotFoundException(ReservationNotFoundException ex,
+                                                                                 WebRequest request) {
+
+        return buildResponse(ex, request, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ExistingReservationException.class)
+    public final ResponseEntity<ErrorDetails> handleExistingReservationException(ExistingReservationException ex,
+                                                                                 WebRequest request) {
+        return buildResponse(ex, request, HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     public final ResponseEntity<ErrorDetails> handleDataIntegrityViolationException(DataIntegrityViolationException ex,
                                                                                     WebRequest request) {
