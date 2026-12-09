@@ -24,11 +24,12 @@ spring:
     properties:
       mail.smtp.auth: false
       mail.smtp.starttls.enable: false
-  logging:
-    level:
-      root: INFO
-      com.jerzymaj.major: DEBUG
 
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    com.jerzymaj.flightbooking: DEBUG
