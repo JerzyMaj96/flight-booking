@@ -16,6 +16,24 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    build: .
+    container_name: flight-booking-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/flight_booking
+      DB_USERNAME: ${DB_USERNAME:-flight}
+      DB_PASSWORD: ${DB_PASSWORD:-flight}
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    ports:
+      - "8084:8084"
+    restart: unless-stopped
+
   mailpit:
     image: axllent/mailpit:latest
     container_name: flight-booking-mailpit
