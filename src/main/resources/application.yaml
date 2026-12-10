@@ -6,8 +6,8 @@ spring:
     name: flight-booking
   datasource:
     url: jdbc:postgresql://localhost:5436/flight_booking
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME:flight}
+    password: ${DB_PASSWORD:flight}
   jpa:
     hibernate:
       ddl-auto: validate

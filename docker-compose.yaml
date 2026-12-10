@@ -4,8 +4,8 @@ services:
     container_name: flight-booking-db
     environment:
       POSTGRES_DB: flight_booking
-      POSTGRES_USER: ${DB_USERNAME}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME:-flight}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-flight}
     ports:
       - "5436:5432"
     volumes:
